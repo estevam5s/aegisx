@@ -1,0 +1,20 @@
+# AegisX - Exemplo 03: Operacoes Matematicas
+
+imprimir("=== OPERACOES MATEMATICAS ===")
+imprimir("")
+
+variavel a = 10
+variavel b = 3
+
+imprimir("a = " + texto(a))
+imprimir("b = " + texto(b))
+imprimir("")
+
+imprimir("Soma (a + b): " + texto(a + b))
+imprimir("Subtracao (a - b): " + texto(a - b))
+imprimir("Multiplicacao (a * b): " + texto(a * b))
+imprimir("Divisao (a / b): " + texto(a / b))
+imprimir("Modulo (a % b): " + texto(a % b))
+
+imprimir("")
+imprimir("=== FIM ===")

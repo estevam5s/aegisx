@@ -1,0 +1,19 @@
+# AegisX - Exemplo 11: Operadores Logicos
+
+imprimir("=== OPERADORES LOGICOS ===")
+imprimir("")
+
+variavel a = verdadeiro
+variavel b = falso
+
+imprimir("a = verdadeiro")
+imprimir("b = falso")
+imprimir("")
+
+imprimir("a E b = " + texto(a e b))
+imprimir("a OU b = " + texto(a ou b))
+imprimir("NAO a = " + texto(nao a))
+imprimir("NAO b = " + texto(nao b))
+
+imprimir("")
+imprimir("=== FIM ===")

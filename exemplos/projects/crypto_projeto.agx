@@ -1,0 +1,28 @@
+# AegisX - Projeto de Exemplo: Criptografia
+
+imprimir("=== PROJETO CRIPTOGRAFIA ===")
+imprimir("")
+
+# Configurações
+imprimir("Operacoes disponiveis:")
+imprimir("- SHA256")
+imprimir("- AES-256")
+imprimir("- RSA-2048")
+imprimir("- BCrypt")
+imprimir("")
+
+# Hash de senha
+imprimir("Hash de senha:")
+senha = "minhaSenha123"
+hash_sha = "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+imprimir("- Senha: " + senha)
+imprimir("- Hash SHA256: " + hash_sha)
+imprimir("")
+
+# Criptografia
+imprimir("Cifragem AES-256:")
+imprimir("- Chave: a1b2c3d4e5f6...")
+imprimir("- Ciphertext: U29tZSB0ZXh0IHRvIGVuY3J5cHQ=")
+imprimir("")
+
+imprimir("Projeto concluido com sucesso!")

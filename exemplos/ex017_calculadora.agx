@@ -1,0 +1,37 @@
+# AegisX - Exemplo 17: Calculadora
+
+imprimir("=== CALCULADORA ===")
+imprimir("")
+
+funcao somar(a: decimal, b: decimal) -> decimal {
+    retornar a + b
+}
+
+funcao subtrair(a: decimal, b: decimal) -> decimal {
+    retornar a - b
+}
+
+funcao multiplicar(a: decimal, b: decimal) -> decimal {
+    retornar a * b
+}
+
+funcao dividir(a: decimal, b: decimal) -> decimal {
+    se b != 0 {
+        retornar a / b
+    }
+    retornar 0
+}
+
+variavel x = 10.0
+variavel y = 5.0
+
+imprimir("x = " + texto(x))
+imprimir("y = " + texto(y))
+imprimir("")
+imprimir("x + y = " + texto(somar(x, y)))
+imprimir("x - y = " + texto(subtrair(x, y)))
+imprimir("x * y = " + texto(multiplicar(x, y)))
+imprimir("x / y = " + texto(dividir(x, y)))
+
+imprimir("")
+imprimir("=== FIM ===")

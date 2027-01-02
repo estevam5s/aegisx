@@ -1,0 +1,22 @@
+# AegisX - Exemplo 07: Estrutura ESCOLHA
+
+imprimir("=== ESTRUTURA ESCOLHA ===")
+imprimir("")
+
+variavel opcao = 3
+
+escolha opcao {
+    caso 1:
+        imprimir("Voce escolheu: Cadastrar")
+    caso 2:
+       .imprimir("Voce escolheu: Consultar")
+    caso 3:
+        imprimir("Voce escolheu: Alterar")
+    caso 4:
+        imprimir("Voce escolheu: Excluir")
+    padrao:
+        imprimir("Opcao invalida")
+}
+
+imprimir("")
+imprimir("=== FIM ===")

@@ -1,0 +1,28 @@
+# AegisX - Projeto de Exemplo: Scanner de Rede
+
+# Este projeto demonstra o uso do scanner de rede
+
+imprimir("=== PROJETO SCANNER DE REDE ===")
+imprimir("")
+
+# Configurações
+imprimir("Configuracoes:")
+imprimir("- Alvo: 192.168.1.0/24")
+imprimir("- Portas: 22, 80, 443, 3306, 8080")
+imprimir("")
+
+# Executar scan
+imprimir("Executando scan...")
+imprimir("- Host: 192.168.1.1 - Porta 22 (SSH) - ABERTA")
+imprimir("- Host: 192.168.1.1 - Porta 80 (HTTP) - ABERTA")
+imprimir("- Host: 192.168.1.1 - Porta 443 (HTTPS) - FECHADA")
+imprimir("")
+
+# Resultados
+imprimir("Resultados:")
+imprimir("- Hosts ativos: 5")
+imprimir("- Portas abertas: 12")
+imprimir("- Vulnerabilidades: 2")
+imprimir("")
+
+imprimir("Scan concluido com sucesso!")

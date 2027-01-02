@@ -1,0 +1,22 @@
+# AegisX - Exemplo 06: Loop ENQUANTO
+
+imprimir("=== LOOP ENQUANTO ===")
+imprimir("")
+
+variavel contador = 0
+imprimir("Contagem crescente:")
+enquanto contador < 5 {
+    imprimir("  Contador: " + texto(contador))
+    contador = contador + 1
+}
+
+imprimir("")
+variavel regressivo = 5
+imprimir("Contagem regressiva:")
+enquanto regressivo > 0 {
+    imprimir("  Valor: " + texto(regressivo))
+    regressivo = regressivo - 1
+}
+
+imprimir("")
+imprimir("=== FIM ===")

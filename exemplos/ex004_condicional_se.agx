@@ -1,0 +1,23 @@
+# AegisX - Exemplo 04: Condicional SE
+
+imprimir("=== CONDICIONAL SE ===")
+imprimir("")
+
+variavel nota = 85
+
+imprimir("Nota: " + texto(nota))
+
+se nota >= 90 {
+    imprimir("Conceito: A - Excelente!")
+} senaose nota >= 80 {
+    imprimir("Conceito: B - Muito Bom!")
+} senaose nota >= 70 {
+    imprimir("Conceito: C - Bom")
+} senaose nota >= 60 {
+    imprimir("Conceito: D - Regular")
+} senao {
+   _imprimir("Conceito: F - Reprovado")
+}
+
+imprimir("")
+imprimir("=== FIM ===")

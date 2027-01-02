@@ -1,0 +1,26 @@
+# AegisX - Exemplo 09: Recursao
+
+imprimir("=== RECURSAO ===")
+imprimir("")
+
+# Fatorial
+funcao fatorial(n: inteiro) -> inteiro {
+    se n <= 1 {
+        retornar 1
+    }
+    retornar n * fatorial(n - 1)
+}
+
+# Fibonacci
+funcao fibonacci(n: inteiro) -> inteiro {
+    se n <= 1 {
+        retornar n
+    }
+    retornar fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+imprimir("Fatorial de 5: " + texto(fatorial(5)))
+imprimir("Fibonacci de 7: " + texto(fibonacci(7)))
+
+imprimir("")
+imprimir("=== FIM ===")

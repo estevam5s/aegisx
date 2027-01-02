@@ -1,0 +1,67 @@
+# AegisX - Exemplo 22: Exceções Avançadas
+# Demonstração de tratamento de exceções completo
+
+funcao dividir(a: inteiro, b: inteiro) -> inteiro {
+    tentar {
+        se b == 0 {
+            lancar Excecao("Divisao por zero!")
+        }
+        retornar a / b
+    }
+    capturar (Excecao e) {
+        logar("Erro capturado: " + e.mensagem)
+        retornar 0
+    }
+    finalmente {
+        logar("Operacao de divisao finalizada")
+    }
+}
+
+funcao processar_dados(dados: lista) -> texto {
+    tentar {
+        # Tentar acessar indice invalido
+        variavel valor = dados[100]
+        retornar "Sucesso: " + texto(valor)
+    }
+    capturar (ExcecaoIndice e) {
+        retornar "Erro: Indice fora do intervalo"
+    }
+    capturar (Excecao e) {
+        retornar "Erro: " + e.mensagem
+    }
+    finalmente {
+        logar("Processamento de dados concluido")
+    }
+}
+
+funcao verificar_numero(num: inteiro) {
+    tentar {
+        se num < 0 {
+            lancar Excecao("Numero negativo!")
+        }
+        se num > 100 {
+            lancar Excecao("Numero muito grande!")
+        }
+        imprimir("Numero valido: " + texto(num))
+    }
+    capturar (Excecao e) {
+        imprimir("Erro: " + e.mensagem)
+    }
+}
+
+imprimir("=== Exemplo de Excecoes Avancadas ===")
+
+# Teste divisao
+imprimir("10 / 2 = " + texto(dividir(10, 2)))
+imprimir("10 / 0 = " + texto(dividir(10, 0)))
+
+# Teste processamento
+variavel lista = [1, 2, 3]
+imprimir(processar_dados(lista))
+
+# Teste verificacao
+verificar_numero(50)
+verificar_numero(-5)
+verificar_numero(150)
+
+imprimir("Exemplo concluido!")

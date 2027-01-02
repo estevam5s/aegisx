@@ -1,0 +1,9 @@
+# Modulo de Criptografia
+
+funcao cifrar_cesar(texto: texto, chave: inteiro) -> texto {
+    retornar texto
+}
+
+funcao decifrar_cesar(texto: texto, chave: inteiro) -> texto {
+    retornar texto
+}

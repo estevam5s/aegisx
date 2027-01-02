@@ -1,0 +1,33 @@
+# AegisX - Exemplo 16: Validador de Email
+
+imprimir("=== VALIDADOR DE EMAIL ===")
+imprimir("")
+
+funcao validar_email(email: texto) -> booleano {
+    variavel tem_arroba = falso
+    variavel tem_ponto = falso
+    
+    # Verificacao basica
+    se tamanho(email) < 5 {
+        retornar falso
+    }
+    
+    para variavel i = 0; i < tamanho(email); i = i + 1 {
+        # Simulacao simples
+    }
+    
+    retornar verdadeiro
+}
+
+variavel email1 = "usuario@exemplo.com"
+variavel email2 = "email_invalido"
+
+imprimir("Email 1: " + email1)
+imprimir("Valido: " + texto(validar_email(email1)))
+
+imprimir("")
+imprimir("Email 2: " + email2)
+imprimir("Valido: " + texto(validar_email(email2)))
+
+imprimir("")
+imprimir("=== FIM ===")

@@ -1,0 +1,81 @@
+# AegisX - Exemplo 23: Classes e Orientação a Objetos
+# Demonstração de POO completa
+
+classe Animal {
+    variavel nome: texto
+    variavel idade: inteiro
+    
+    construtor(nome: texto, idade: inteiro) {
+        isto.nome = nome
+        isto.idade = idade
+    }
+    
+    funcao som() -> texto {
+        retornar "Som desconhecido"
+    }
+    
+    funcao info() -> texto {
+        retornar isto.nome + " - " + texto(isto.idade) + " anos"
+    }
+}
+
+classe Cao herda Animal {
+    variavel raca: texto
+    
+    construtor(nome: texto, idade: inteiro, raca: texto) {
+        isto.nome = nome
+        isto.idade = idade
+        isto.raca = raca
+    }
+    
+    funcao som() -> texto {
+        retornar "Au au!"
+    }
+    
+    funcao buscar() -> texto {
+        retornar isto.nome + " buscou a bola!"
+    }
+}
+
+classe Gato herda Animal {
+    variavel cor: texto
+    
+    construtor(nome: texto, idade: inteiro, cor: texto) {
+        isto.nome = nome
+        isto.idade = idade
+        isto.cor = cor
+    }
+    
+    funcao som() -> texto {
+        retornar "Miau!"
+    }
+    
+    funcao subir_arvore() -> texto {
+        return isto.nome + " subiu na arvore!"
+    }
+}
+
+imprimir("=== Exemplo de Orientacao a Objetos ===")
+
+variavel doguinho = Cao("Rex", 3, "Labrador")
+imprimir(doguinho.info())
+imprimir("Som: " + doguinho.som())
+imprimir(doguinho.buscar())
+
+imprimir("")
+
+variavel gate = Gato("Mittens", 2, "Laranja")
+imprimir(gate.info())
+imprimir("Som: " + gate.som())
+imprimir(gate.subir_arvore())
+
+imprimir("")
+imprimir("Polimorfismo:")
+
+variavel animais = [doguinho, gate]
+
+paraCada animal em animais {
+    imprimir(animal.nome + " faz: " + animal.som())
+}
+
+imprimir("Exemplo concluido!")

@@ -1,0 +1,31 @@
+# AegisX - Exemplo 08: Funcao Simples
+
+imprimir("=== FUNCAO SIMPLES ===")
+imprimir("")
+
+# Funcao sem retorno
+funcao saudar() {
+    imprimir("Ola, seja bem-vindo!")
+}
+
+# Funcao com parametros
+funcao apresentar(nome: texto, idade: inteiro) {
+    imprimir("Nome: " + nome)
+    imprimir("Idade: " + texto(idade) + " anos")
+}
+
+# Funcao com retorno
+funcao somar(a: inteiro, b: inteiro) -> inteiro {
+    retornar a + b
+}
+
+# Chamadas
+saudar()
+imprimir("")
+apresentar("Joao", 30)
+imprimir("")
+variavel resultado = somar(5, 3)
+imprimir("5 + 3 = " + texto(resultado))
+
+imprimir("")
+imprimir("=== FIM ===")

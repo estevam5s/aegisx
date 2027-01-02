@@ -1,0 +1,29 @@
+# AegisX - Sistema de Autenticacao
+
+funcao principal() {
+    imprimir("=== Sistema de Autenticacao ===")
+    
+    variavel usuario = "admin"
+    variavel senha = "senha123"
+    
+    variavel resultado = autenticar(usuario, senha)
+    imprimir("Login: " + texto(resultado))
+    
+    resultado = verificar_admin(usuario)
+    imprimir("Admin: " + texto(resultado))
+}
+
+funcao autenticar(usuario: texto, senha: texto) -> booleano {
+    se senha == "senha123" {
+        logar("Login bem-sucedido para: " + usuario)
+        retornar verdadeiro
+    }
+    logar("Falha de login para: " + usuario)
+    retornar falso
+}
+
+funcao verificar_admin(usuario: texto) -> booleano {
+    retornar usuario == "admin"
+}
+
+principal()

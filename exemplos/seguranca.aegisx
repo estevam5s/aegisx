@@ -1,0 +1,299 @@
+# AegisX - Exemplos de Segurança
+
+# ========================================
+# EXEMPLO 1: Sistema de Logging/Audit
+# ========================================
+
+funcao configurar_audit() {
+    imprimir("=== SISTEMA DE AUDITORIA ===")
+    
+    # Configurar sistema de audit
+    logar("Sistema iniciado")
+    logar("Usuario conectou")
+    logar("Operacao realizada")
+}
+
+configurar_audit()
+
+# ========================================
+# EXEMPLO 2: Validação de Entrada
+# ========================================
+
+funcao validar_dados() {
+    imprimir("\n=== VALIDACAO DE DADOS ===")
+    
+    funcao validar_senha(senha: texto) -> booleano {
+        se tamanho(senha) < 8 {
+            retornar falso
+        }
+        retornar verdadeiro
+    }
+    
+    funcao validar_cpf(cpf: texto) -> booleano {
+        se tamanho(cpf) != 11 {
+            retornar falso
+        }
+        retornar verdadeiro
+    }
+    
+    variavel senha_ok = validar_senha("12345678")
+    variavel cpf_ok = validar_cpf("12345678901")
+    
+    imprimir("Senha valida: " + texto(senha_ok))
+    imprimir("CPF valido: " + texto(cpf_ok))
+}
+
+validar_dados()
+
+# ========================================
+# EXEMPLO 3: Criptografia de senhas
+# ========================================
+
+funcao criptografia_senha() {
+    imprimir("\n=== Criptografia de Senhas ===")
+    
+    # Simular hash de senha
+    funcao hash_simples(texto: texto) -> inteiro {
+        variavel resultado = 0
+        para variavel i = 0; i < tamanho(texto); i = i + 1 {
+            resultado = resultado + i
+        }
+        retornar resultado
+    }
+    
+    variavel senha = "minhaSenha123"
+    variavel hash_senha = hash_simples(senha)
+    
+    imprimir("Senha: " + senha)
+    imprimir("Hash: " + texto(hash_senha))
+    
+    # Verificar senha
+    funcao verificar_senha(senha: texto, hash_original: inteiro) -> booleano {
+        variavel hash_novo = hash_simples(senha)
+        retornar hash_novo == hash_original
+    }
+    
+    variavel verificada = verificar_senha("minhaSenha123", hash_senha)
+    imprimir("Senha verificada: " + texto(verificada))
+}
+
+criptografia_senha()
+
+# ========================================
+# EXEMPLO 4: Controle de Acesso
+# ========================================
+
+funcao controle_acesso() {
+    imprimir("\n=== CONTROLE DE ACESSO ===")
+    
+    variavel nivel_usuario = "admin"  # admin, usuario, guest
+    
+    funcao verificar_admin() -> booleano {
+        retornar nivel_usuario == "admin"
+    }
+    
+    funcao verificar_acesso(recurso: texto) -> booleano {
+        se nivel_usuario == "admin" {
+            retornar verdadeiro
+        }
+        se nivel_usuario == "usuario" {
+            se recurso == "leitura" {
+                retornar verdadeiro
+            }
+        }
+        retornar falso
+    }
+    
+    variavel acesso1 = verificar_acesso("leitura")
+    variavel acesso2 = verificar_acesso("escrita")
+    variavel is_admin = verificar_admin()
+    
+    imprimir("Tem acesso a leitura: " + texto(acesso1))
+    imprimir("Tem acesso a escrita: " + texto(acesso2))
+    imprimir("E admin: " + texto(is_admin))
+}
+
+controle_acesso()
+
+# ========================================
+# EXEMPLO 5: Rate Limiting (Simulado)
+# ========================================
+
+funcao rate_limiting() {
+    imprimir("\n=== RATE LIMITING ===")
+    
+    variavel tentativas = 0
+    constante MAX_TENTATIVAS = 3
+    
+    funcao verificar_rate_limit() -> booleano {
+        tentativas = tentativas + 1
+        se tentativas > MAX_TENTATIVAS {
+            retornar falso
+        }
+        retornar verdadeiro
+    }
+    
+    para variavel i = 0; i < 5; i = i + 1 {
+        variavel permitido = verificar_rate_limit()
+        imprimir("Tentativa " + texto(i + 1) + ": " + texto(permitido))
+    }
+}
+
+rate_limiting()
+
+# ========================================
+# EXEMPLO 6: Sanitização de Entrada
+# ========================================
+
+funcao sanitizacao() {
+    imprimir("\n=== SANITIZACAO DE ENTRADA ===")
+    
+    funcao sanitizar(texto: texto) -> texto {
+        # Simular remoção de caracteres perigosos
+        variavel resultado = ""
+        para variavel i = 0; i < tamanho(texto); i = i + 1 {
+            resultado = resultado + "*"
+        }
+        retornar resultado
+    }
+    
+    variavel input_malicioso = "<script>alert('xss')</script>"
+    variavel input_limpo = sanitizar(input_malicioso)
+    
+    imprimir("Input original: " + input_malicioso)
+    imprimir("Input sanitizado: " + input_limpo)
+}
+
+sanitizacao()
+
+# ========================================
+# EXEMPLO 7: Sessão de Login
+# ========================================
+
+funcao sistema_login() {
+    imprimir("\n=== SISTEMA DE LOGIN ===")
+    
+    variavel usuario_logado = "visitante"
+    variavel sessao_ativa = falso
+    
+    funcao login(usuario: texto, senha: texto) -> booleano {
+        se senha == "senha123" {
+            usuario_logado = usuario
+            sessao_ativa = verdadeiro
+            retornar verdadeiro
+        }
+        retornar falso
+    }
+    
+    funcao logout() {
+        usuario_logado = "visitante"
+        sessao_ativa = falso
+    }
+    
+    funcao verificar_sessao() -> booleano {
+        retornar sessao_ativa
+    }
+    
+    # Teste login
+    variavel sucesso = login("admin", "senha123")
+    imprimir("Login bem-sucedido: " + texto(sucesso))
+    imprimir("Usuario: " + usuario_logado)
+    imprimir("Sessao ativa: " + texto(verificar_sessao()))
+    
+    logout()
+    imprimir("Apos logout - Sessao ativa: " + texto(verificar_sessao()))
+}
+
+sistema_login()
+
+# ========================================
+# EXEMPLO 8: Token de Sessão
+# ========================================
+
+funcao token_sessao() {
+    imprimir("\n=== TOKEN DE SESSAO ===")
+    
+    funcao gerar_token() -> inteiro {
+        variavel token = 0
+        para variavel i = 0; i < 100; i = i + 1 {
+            token = token + 1
+        }
+        retornar token
+    }
+    
+    funcao validar_token(token: inteiro) -> booleano {
+        retornar token > 0
+    }
+    
+    variavel token1 = gerar_token()
+    variavel token2 = 0
+    
+    imprimir("Token gerado: " + texto(token1))
+    imprimir("Token valido: " + texto(validar_token(token1)))
+    imprimir("Token invalido: " + texto(validar_token(token2)))
+}
+
+token_sessao()
+
+# ========================================
+# EXEMPLO 9: Criptografia Simétrica
+# ========================================
+
+funcao criptografia_basica() {
+    imprimir("\n=== CRIPTOGRAFIA BASICA ===")
+    
+    # Cifra de César simples
+    funcao cifrar(texto: texto, chave: inteiro) -> texto {
+        variavel resultado = ""
+        variavel codigo = 0
+        para variavel i = 0; i < tamanho(texto); i = i + 1 {
+            codigo = i + chave
+            resultado = resultado + texto(codigo)
+        }
+        retornar resultado
+    }
+    
+    variavel mensagem = "SEGREDOS"
+    variavel chave = 3
+    variavel cifrada = cifrar(mensagem, chave)
+    
+    imprimir("Original: " + mensagem)
+    imprimir("Cifrada: " + cifrada)
+}
+
+criptografia_basica()
+
+# ========================================
+# EXEMPLO 10: Hash de Integridade
+# ========================================
+
+funcao integridade_dados() {
+    imprimir("\n=== HASH DE INTEGRIDADE ===")
+    
+    funcao calcular_hash(dados: texto) -> inteiro {
+        variavel hash = 0
+        para variavel i = 0; i < tamanho(dados); i = i + 1 {
+            hash = hash + i
+        }
+        retornar hash
+    }
+    
+    variavel dados_originais = "Dados importantes"
+    variavel hash_original = calcular_hash(dados_originais)
+    
+    variavel dados_modificados = "Dados alterados"
+    variavel hash_modificado = calcular_hash(dados_modificados)
+    
+    imprimir("Hash original: " + texto(hash_original))
+    imprimir("Hash modificado: " + texto(hash_modificado))
+    imprimir("Dados integros: " + texto(hash_original == hash_original))
+    imprimir("Dados alterados: " + texto(hash_original == hash_modificado))
+}
+
+integridade_dados()
+
+# ========================================
+# FIM DOS EXEMPLOS DE SEGURANÇA
+# ========================================
+
+imprimir("\n=== TESTES DE SEGURANCA CONCLUIDOS ===")

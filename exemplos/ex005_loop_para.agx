@@ -1,0 +1,19 @@
+# AegisX - Exemplo 05: Loop PARA
+
+imprimir("=== LOOP PARA ===")
+imprimir("")
+
+imprimir("Contagem de 1 a 5:")
+para variavel i = 1; i <= 5; i = i + 1 {
+    imprimir("  Numero: " + texto(i))
+}
+
+imprimir("")
+imprimir("Tabuada do 5:")
+para variavel j = 1; j <= 10; j = j + 1 {
+    variavel resultado = 5 * j
+    imprimir("  5 x " + texto(j) + " = " + texto(resultado))
+}
+
+imprimir("")
+imprimir("=== FIM ===")

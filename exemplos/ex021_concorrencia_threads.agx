@@ -1,0 +1,46 @@
+# AegisX - Exemplo 21: Threads e Concorrência
+# Demonstração de threading básico
+
+# Este exemplo demonstra como usar threads em AegisX
+# Nota: Em Python, threads reais precisariam de implementação nativa
+
+variavel contador = 0
+variavel maximo = 1000
+
+funcao tarefa1() {
+    variavel i = 0
+    enquanto i < maximo {
+        contador = contador + 1
+        i = i + 1
+    }
+    imprimir("Tarefa 1 concluida")
+}
+
+funcao tarefa2() {
+    variavel i = 0
+    enquanto i < maximo {
+        contador = contador + 1
+        i = i + 1
+    }
+    imprimir("Tarefa 2 concluida")
+}
+
+funcao tarefa3() {
+    variavel i = 0
+    enquanto i < maximo {
+        contador = contador + 1
+        i = i + 1
+    }
+    imprimir("Tarefa 3 concluida")
+}
+
+# Execução sequencial (simulando threads)
+imprimir("=== Exemplo de Concorrência ===")
+imprimir("Executando tarefas em sequencia...")
+
+tarefa1()
+tarefa2()
+tarefa3()
+
+imprimir("Contador final: " + texto(contador))
+imprimir("Valor esperado: " + texto(maximo * 3))

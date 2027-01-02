@@ -1,0 +1,23 @@
+# AegisX - Exemplo 10: Tratamento de Erros
+
+imprimir("=== TRATAMENTO DE ERROS ===")
+imprimir("")
+
+tentar {
+    variavel x = 10 / 0
+} capturar (erro) {
+    imprimir("Erro capturado: Divisao por zero!")
+} finalmente {
+    imprimir("Bloco finally executado")
+}
+
+imprimir("")
+tentar {
+    variavel y = 100 / 10
+    imprimir("Divisao OK: " + texto(y))
+} capturar (e) {
+    imprimir("Erro: " + texto(e))
+}
+
+imprimir("")
+imprimir("=== FIM ===")

@@ -1,0 +1,32 @@
+# AegisX - Exemplo 15: Funcao com Tipo de Retorno
+
+imprimir("=== FUNCOES COM TIPOS ===")
+imprimir("")
+
+# Funcao que retorna inteiro
+funcao calcular_area_retangulo(base: decimal, altura: decimal) -> inteiro {
+    variavel area = base * altura
+    retornar area
+}
+
+# Funcao que retorna texto
+funcao formatar_moeda(valor: decimal) -> texto {
+    retornar "$" + texto(valor)
+}
+
+# Funcao que retorna booleano
+funcao verificar_maioridade(idade: inteiro) -> booleano {
+    retornar idade >= 18
+}
+
+variavel area = calcular_area_retangulo(10.5, 5.0)
+imprimir("Area do retangulo: " + texto(area))
+
+variavel preco = formatar_moeda(99.90)
+imprimir("Preco formatado: " + preco)
+
+variavel maior = verificar_maioridade(25)
+imprimir("Maior de idade: " + texto(maior))
+
+imprimir("")
+imprimir("=== FIM ===")

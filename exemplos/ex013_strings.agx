@@ -1,0 +1,22 @@
+# AegisX - Exemplo 13: Strings
+
+imprimir("=== OPERACOES COM STRINGS ===")
+imprimir("")
+
+variavel texto1 = "Ola"
+variavel texto2 = "Mundo"
+
+imprimir("texto1 = " + texto1)
+imprimir("texto2 = " + texto2)
+imprimir("")
+
+# Concatenacao
+variavel concatenado = texto1 + ", " + texto2 + "!"
+imprimir("Concatenado: " + concatenado)
+
+# Tamanho
+variavel tamanho = tamanho(concatenado)
+imprimir("Tamanho: " + texto(tamanho))
+
+imprimir("")
+imprimir("=== FIM ===")

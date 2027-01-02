@@ -1,0 +1,253 @@
+# AegisX - Exemplos de Código
+
+# ========================================
+# 1. Hello World
+# ========================================
+
+funcao principal() {
+    imprimir("Olá, AegisX!")
+    logar("Aplicação iniciada")
+}
+
+principal()
+
+
+# ========================================
+# 2. Variáveis e Tipos
+# ========================================
+
+variavel inteiro idade = 25
+variavel decimal preco = 19.99
+variavel texto nome = "AegisX"
+variavel booleano ativo = verdadeiro
+constante PI = 3.14159
+
+imprimir("Nome: " + nome)
+imprimir("Idade: " + texto(idade))
+
+
+# ========================================
+# 3. Controle de Fluxo
+# ========================================
+
+variavel nota = 85
+
+se nota >= 90 {
+    imprimir("Excelente!")
+} senaose nota >= 70 {
+    imprimir("Aprovado")
+} senao {
+    imprimir("Reprovado")
+}
+
+# Loop para
+para variavel i = 0; i < 5; i = i + 1 {
+    imprimir(i)
+}
+
+# Loop enquanto
+variavel contador = 0
+enquanto contador < 5 {
+    contador = contador + 1
+}
+
+# Escolha-caso
+variavel dia = 2
+escolha dia {
+    caso 1:
+        imprimir("Domingo")
+    caso 2:
+        imprimir("Segunda")
+    padrao:
+        imprimir("Outro dia")
+}
+
+
+# ========================================
+# 4. Funções
+# ========================================
+
+funcao somar(a: inteiro, b: inteiro) -> inteiro {
+    retornar a + b
+}
+
+funcao saudar(nome: texto) -> texto {
+    retornar "Olá, " + nome + "!"
+}
+
+# Função lambda
+variavel quadrado = lambda(x) -> x * x
+
+
+# ========================================
+# 5. Estruturas de Dados
+# ========================================
+
+# Lista
+variavel numeros = lista()
+numeros.adicionar(1)
+numeros.adicionar(2)
+numeros.adicionar(3)
+
+paraCada numero em numeros {
+    imprimir(numero)
+}
+
+# Dicionário
+variavel pessoa = {
+    "nome": "João",
+    "idade": 30,
+    "cidade": "São Paulo"
+}
+
+imprimir(pessoa["nome"])
+
+
+# ========================================
+# 6. Classes e OOP
+# ========================================
+
+classe Pessoa {
+    construtor(nome: texto, idade: inteiro) {
+        isto.nome = nome
+        isto.idade = idade
+    }
+    
+    funcao apresentar() -> texto {
+        retornar "Olá, eu sou " + isto.nome
+    }
+}
+
+variavel joao = Pessoa("João", 30)
+imprimir(joao.apresentar())
+
+
+# ========================================
+# 7. Tratamento de Erros
+# ========================================
+
+tentar {
+    variavel resultado = 10 / 0
+} capturar (erro) {
+    imprimir("Erro: " + texto(erro))
+} finalmente {
+    imprimir("Sempre executa")
+}
+
+
+# ========================================
+# 8. Segurança - Permissões
+# ========================================
+
+# Definir nível de confiança
+politica trustlevel = "high"
+
+# Requerer permissão para operação
+permissao "security.crypto.hash"
+
+
+# ========================================
+# 9. Criptografia
+# ========================================
+
+variavel senha = "minhaSenha123"
+variavel hash = crypto.hash_sha256(senha)
+imprimir("Hash: " + hash)
+
+variavel nova_senha = crypto.gerar_senha(16)
+imprimir("Nova senha: " + nova_senha)
+
+
+# ========================================
+# 10. Módulos de Cibersegurança
+# ========================================
+
+# Scanning de rede (requer permissao security.net.scan)
+permissao "security.net.scan"
+variavel resultados = net.scan("192.168.1.1", [22, 80, 443])
+
+paraCada resultado em resultados {
+    imprimir(resultado["ip"] + ":" + texto(resultado["porta"]))
+}
+
+
+# ========================================
+# 11. Estruturas Avançadas
+# ========================================
+
+# Árvore Binária
+variavel arvore = ArvoreBinaria()
+arvore.inserir(10)
+arvore.inserir(5)
+arvore.inserir(15)
+
+imprimir(arvore.buscar(10))
+
+# Tabela Hash
+variavel cache = TabelaHash()
+cache.inserir("chave1", "valor1")
+imprimir(cache.buscar("chave1"))
+
+
+# ========================================
+# 12. Concorrência (Thread)
+# ========================================
+
+thread processo_background() {
+    para variavel i = 0; i < 10; i = i + 1 {
+        imprimir("Thread: " + texto(i))
+    }
+}
+
+# Iniciar thread
+processo_background()
+
+
+# ========================================
+# 13. Funções Assíncronas
+# ========================================
+
+assincrono funcao buscar_dados() -> texto {
+    retornar "Dados carregados"
+}
+
+aguardar buscar_dados()
+
+
+# ========================================
+# 14. Decoradores
+# ========================================
+
+decorador log_execution(func) {
+    funcao wrapper() {
+        imprimir("Iniciando " + func.nome)
+        variavel resultado = func()
+        imprimir("Finalizando " + func.nome)
+        retornar resultado
+    }
+    retornar wrapper
+}
+
+@log_execution
+funcao minha_funcao() -> inteiro {
+    retornar 42
+}
+
+
+# ========================================
+# 15. Genéricos e Interfaces
+# ========================================
+
+interface Repository {
+    funcao salvar(item)
+    funcao buscar(id)
+}
+
+classe UsuarioRepository implements Repository {
+    funcao salvar(item) {
+        # implementação
+    }
+    funcao buscar(id) {
+        # implementação
+    }
+}

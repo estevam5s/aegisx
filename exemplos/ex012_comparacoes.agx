@@ -1,0 +1,21 @@
+# AegisX - Exemplo 12: Comparacoes
+
+imprimir("=== OPERADORES DE COMPARACAO ===")
+imprimir("")
+
+variavel x = 10
+variavel y = 20
+
+imprimir("x = " + texto(x))
+imprimir("y = " + texto(y))
+imprimir("")
+
+imprimir("x == y: " + texto(x == y))
+imprimir("x != y: " + texto(x != y))
+imprimir("x > y: " + texto(x > y))
+imprimir("x < y: " + texto(x < y))
+imprimir("x >= y: " + texto(x >= y))
+imprimir("x <= y: " + texto(x <= y))
+
+imprimir("")
+imprimir("=== FIM ===")

@@ -1,0 +1,75 @@
+# AegisX - Exemplo 24: Estruturas de Dados Avançadas
+# Demonstração de coleções e estruturas
+
+# Listas
+variavel numeros = [1, 2, 3, 4, 5]
+imprimir("Lista: " + texto(numeros))
+imprimir("Tamanho: " + texto(tamanho(numeros)))
+imprimir("Primeiro: " + texto(numeros[0]))
+imprimir("Ultimo: " + texto(numeros[4]))
+
+# Dicionários
+variavel usuario = {
+    "nome": "Joao",
+    "email": "joao@email.com",
+    "idade": 25
+}
+imprimir("")
+imprimir("Dicionario: " + texto(usuario))
+imprimir("Nome: " + usuario["nome"])
+imprimir("Email: " + usuario["email"])
+
+# Lista de dicionários
+variavel usuarios = [
+    {"nome": "Alice", "score": 95},
+    {"nome": "Bob", "score": 87},
+    {"nome": "Charlie", "score": 92}
+]
+imprimir("")
+imprimir("Usuarios:")
+paraCada u em usuarios {
+    imprimir("  " + u["nome"] + ": " + texto(u["score"]))
+}
+
+# Operações
+variavel duplicados = []
+paraCada n em numeros {
+    duplicados.adicionar(n * 2)
+}
+imprimir("")
+imprimir("Duplicados: " + texto(duplicados))
+
+# Filtragem
+variavel pares = []
+paraCada n em numeros {
+    se n % 2 == 0 {
+        pares.adicionar(n)
+    }
+}
+imprimir("Pares: " + texto(pares))
+
+# Map (transformar)
+variavel quadrados = []
+paraCada n em numeros {
+    quadrados.adicionar(n * n)
+}
+imprimir("Quadrados: " + texto(quadrados))
+
+# Reduce
+variavel soma = 0
+paraCada n em numeros {
+    soma = soma + n
+}
+imprimir("Soma: " + texto(soma))
+
+# Encontrar
+variavel encontrado = falso
+paraCada n em numeros {
+    se n == 3 {
+        encontrado = verdadeiro
+    }
+}
+imprimir("Contem 3: " + texto(encontrado))
+
+imprimir("")
+imprimir("Exemplo concluido!")

@@ -1,0 +1,27 @@
+# AegisX - Exemplo 02: Variaveis e Tipos
+
+imprimir("=== VARIAVEIS E TIPOS ===")
+imprimir("")
+
+# Inteiro
+variavel inteiro idade = 25
+imprimir("Inteiro: " + texto(idade))
+
+# Decimal
+variavel decimal preco = 19.99
+imprimir("Decimal: " + texto(preco))
+
+# Texto
+variavel texto nome = "AegisX"
+imprimir("Texto: " + nome)
+
+# Booleano
+variavel booleano ativo = verdadeiro
+imprimir("Booleano: " + texto(ativo))
+
+# Constante
+constante PI = 3.14159
+imprimir("Constante PI: " + texto(PI))
+
+imprimir("")
+imprimir("=== FIM ===")

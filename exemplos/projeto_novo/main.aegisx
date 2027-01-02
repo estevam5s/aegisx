@@ -1,0 +1,9 @@
+# AegisX - Projeto Base
+
+funcao principal() {
+    imprimir("=== Meu Projeto AegisX ===")
+    
+    # Seu código aqui
+}
+
+principal()

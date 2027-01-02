@@ -1,0 +1,27 @@
+# AegisX - Exemplo 18: Sistema de Login
+
+imprimir("=== SISTEMA DE LOGIN ===")
+imprimir("")
+
+variavel usuario_cadastrado = "admin"
+variavel senha_cadastrada = "123456"
+
+funcao login(usuario: texto, senha: texto) -> booleano {
+    se usuario == usuario_cadastrada e senha == senha_cadastrada {
+        retornar verdadeiro
+    }
+    retornar falso
+}
+
+# Tentativas
+variavel tentativa1 = login("admin", "123456")
+imprimir("Tentativa 1 (admin/123456): " + texto(tentativa1))
+
+variavel tentativa2 = login("admin", "senha_errada")
+imprimir("Tentativa 2 (admin/senha_errada): " + texto(tentativa2))
+
+variavel tentativa3 = login("usuario_errado", "123456")
+imprimir("Tentativa 3 (usuario_errado/123456): " + texto(tentativa3))
+
+imprimir("")
+imprimir("=== FIM ===")

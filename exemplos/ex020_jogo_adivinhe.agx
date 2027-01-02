@@ -1,0 +1,31 @@
+# AegisX - Exemplo 20: Jogo de Adivinhe o Numero
+
+imprimir("========================================")
+imprimir("   JOGO: ADIVINHE O NUMERO")
+imprimir("========================================")
+imprimir("")
+
+variavel numero_secreto = 7
+variavel tentativa = 0
+variavel acertou = falso
+
+enquanto tentativas < 3 e nao acertou {
+    imprimir("Tentativa " + texto(tentativa + 1) + ":")
+    tentativa = tentativa + 1
+    
+    # Simulando tentativa
+    se tentativa == 2 {
+        acertou = verdadeiro
+    }
+}
+
+se acertou {
+    imprimir("Parabens! Voce acertou!")
+} senao {
+    imprimir("Game Over! O numero era: " + texto(numero_secreto))
+}
+
+imprimir("")
+imprimir("========================================")
+imprimir("   FIM DE JOGO")
+imprimir("========================================")

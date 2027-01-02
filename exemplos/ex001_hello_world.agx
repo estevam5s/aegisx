@@ -1,0 +1,9 @@
+# AegisX - Exemplo 01: Hello World
+imprimir("========================================")
+imprimir("   HELLO WORLD - AegisX")
+imprimir("========================================")
+imprimir("")
+imprimir("Ola, mundo!")
+imprimir("Bem-vindo a linguagem AegisX!")
+imprimir("")
+imprimir("========================================")

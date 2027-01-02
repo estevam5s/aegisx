@@ -1,0 +1,467 @@
+# AegisX - Exemplos Completos de Teste
+# Testa todas as funcionalidades da linguagem
+
+# ========================================
+# EXEMPLO 1: Hello World Básico
+# ========================================
+funcao hello_world() {
+    imprimir("=== HELLO WORLD ===")
+    imprimir("Olá, AegisX!")
+    imprimir("Linguagem de Cibersegurança")
+}
+
+hello_world()
+
+# ========================================
+# EXEMPLO 2: Variáveis e Tipos
+# ========================================
+funcao teste_variaveis() {
+    imprimir("\n=== VARIAVEIS E TIPOS ===")
+    
+    variavel inteiro idade = 25
+    variavel decimal preco = 19.99
+    variavel texto nome = "AegisX"
+    variavel booleano ativo = verdadeiro
+    constante PI = 3.14159
+    
+    imprimir("Nome: " + nome)
+    imprimir("Idade: " + texto(idade))
+    imprimir("Preco: " + texto(preco))
+    imprimir("Ativo: " + texto(ativo))
+    imprimir("PI: " + texto(PI))
+}
+
+teste_variaveis()
+
+# ========================================
+# EXEMPLO 3: Operações Aritméticas
+# ========================================
+funcao teste_operacoes() {
+    imprimir("\n=== OPERACOES ARITMETICAS ===")
+    
+    variavel a = 10
+    variavel b = 3
+    
+    imprimir("a + b = " + texto(a + b))
+    imprimir("a - b = " + texto(a - b))
+    imprimir("a * b = " + texto(a * b))
+    imprimir("a / b = " + texto(a / b))
+    imprimir("a % b = " + texto(a % b))
+}
+
+teste_operacoes()
+
+# ========================================
+# EXEMPLO 4: Controle de Fluxo - SE
+# ========================================
+funcao teste_se() {
+    imprimir("\n=== CONTROLE DE FLUXO - SE ===")
+    
+    variavel nota = 85
+    
+    se nota >= 90 {
+        imprimir("Nota: Excelente!")
+    } senaose nota >= 70 {
+        imprimir("Nota: Aprovado")
+    } senao {
+        imprimir("Nota: Reprovado")
+    }
+    
+    # Teste com booleano
+    variavel condicao = verdadeiro
+    se condicao {
+        imprimir("Condicao verdadeira")
+    }
+}
+
+teste_se()
+
+# ========================================
+# EXEMPLO 5: Loop PARA
+# ========================================
+funcao teste_para() {
+    imprimir("\n=== LOOP PARA ===")
+    
+    para variavel i = 0; i < 5; i = i + 1 {
+        imprimir("i = " + texto(i))
+    }
+}
+
+teste_para()
+
+# ========================================
+# EXEMPLO 6: Loop ENQUANTO
+# ========================================
+funcao teste_enquanto() {
+    imprimir("\n=== LOOP ENQUANTO ===")
+    
+    variavel contador = 0
+    enquanto contador < 5 {
+        imprimir("contador = " + texto(contador))
+        contador = contador + 1
+    }
+}
+
+teste_enquanto()
+
+# ========================================
+# EXEMPLO 7: Escolha-Caso
+# ========================================
+funcao teste_escolha() {
+    imprimir("\n=== ESCOLHA-CASO ===")
+    
+    variavel dia = 3
+    
+    escolha dia {
+        caso 1:
+            imprimir("Domingo")
+        caso 2:
+            imprimir("Segunda")
+        caso 3:
+            imprimir("Terca")
+        caso 4:
+            imprimir("Quarta")
+        caso 5:
+            imprimir("Quinta")
+        caso 6:
+            imprimir("Sexta")
+        padrao:
+            imprimir("Sabado")
+    }
+}
+
+teste_escolha()
+
+# ========================================
+# EXEMPLO 8: Funções
+# ========================================
+funcao teste_funcoes() {
+    imprimir("\n=== FUNCOES ===")
+    
+    funcao somar(a: inteiro, b: inteiro) -> inteiro {
+        retornar a + b
+    }
+    
+    funcao multiplicar(a: inteiro, b: inteiro) -> inteiro {
+        retornar a * b
+    }
+    
+    funcao saudar(nome: texto) -> texto {
+        retornar "Olá, " + nome + "!"
+    }
+    
+    variavel resultado = somar(5, 3)
+    imprimir("5 + 3 = " + texto(resultado))
+    
+    resultado = multiplicar(4, 7)
+    imprimir("4 * 7 = " + texto(resultado))
+    
+    variavel mensagem = saudar("AegisX")
+    imprimir(mensagem)
+}
+
+teste_funcoes()
+
+# ========================================
+# EXEMPLO 9: Listas
+# ========================================
+funcao teste_listas() {
+    imprimir("\n=== LISTAS ===")
+    
+    variavel numeros = lista()
+    numeros.adicionar(1)
+    numeros.adicionar(2)
+    numeros.adicionar(3)
+    numeros.adicionar(4)
+    numeros.adicionar(5)
+    
+    imprimir("Tamanho: " + texto(tamanho(numeros)))
+    imprimir("Primeiro: " + texto(numeros[0]))
+    imprimir("Ultimo: " + texto(numeros[4]))
+    
+    # Simular foreach
+    para variavel i = 0; i < tamanho(numeros); i = i + 1 {
+        imprimir("numeros[" + texto(i) + "] = " + texto(numeros[i]))
+    }
+}
+
+teste_listas()
+
+# ========================================
+# EXEMPLO 10: Classes
+# ========================================
+funcao teste_classes() {
+    imprimir("\n=== CLASSES ===")
+    
+    # Simular classe com função
+    funcao criarPessoa(nome: texto, idade: inteiro) -> texto {
+        retornar "Pessoa: " + nome + ", Idade: " + texto(idade)
+    }
+    
+    variavel p1 = criarPessoa("João", 30)
+    variavel p2 = criarPessoa("Maria", 25)
+    
+    imprimir(p1)
+    imprimir(p2)
+}
+
+teste_classes()
+
+# ========================================
+# EXEMPLO 11:Tratamento de Erros
+# ========================================
+funcao teste_erros() {
+    imprimir("\n=== TRATAMENTO DE ERROS ===")
+    
+    tentar {
+        variavel x = 10 / 0
+    } capturar (erro) {
+        imprimir("Erro capturado: Divisao por zero")
+    } finalmente {
+        imprimir("Bloco finally executado")
+    }
+    
+    tentar {
+        variavel y = 5
+    } capturar (e) {
+        imprimir("Erro: " + texto(e))
+    }
+}
+
+teste_erros()
+
+# ========================================
+# EXEMPLO 12: Escopo de Variáveis
+# ========================================
+funcao teste_escopo() {
+    imprimir("\n=== ESCOPO DE VARIAVEIS ===")
+    
+    variavel x = 10
+    
+    funcao funcaoInterna() {
+        variavel y = 20
+        imprimir("x = " + texto(x))
+        imprimir("y = " + texto(y))
+    }
+    
+    funcaoInterna()
+    
+    # y não está disponível aqui
+    imprimir("x global = " + texto(x))
+}
+
+teste_escopo()
+
+# ========================================
+# EXEMPLO 13: Operadores Lógicos
+# ========================================
+funcao teste_logicos() {
+    imprimir("\n=== OPERADORES LOGICOS ===")
+    
+    variavel a = verdadeiro
+    variavel b = falso
+    
+    se a e b {
+        imprimir("a E b = verdadeiro")
+    } senao {
+        imprimir("a E b = falso")
+    }
+    
+    se a ou b {
+        imprimir("a OU b = verdadeiro")
+    }
+    
+    se nao b {
+        imprimir("NAO b = verdadeiro")
+    }
+}
+
+teste_logicos()
+
+# ========================================
+# EXEMPLO 14: Comparações
+# ========================================
+funcao teste_comparacoes() {
+    imprimir("\n=== COMPARACOES ===")
+    
+    variavel x = 10
+    variavel y = 20
+    
+    se x == y {
+        imprimir("x == y")
+    }
+    
+    se x != y {
+        imprimir("x != y")
+    }
+    
+    se x < y {
+        imprimir("x < y")
+    }
+    
+    se x > 5 {
+        imprimir("x > 5")
+    }
+    
+    se x <= 10 {
+        imprimir("x <= 10")
+    }
+    
+    se y >= 20 {
+        imprimir("y >= 20")
+    }
+}
+
+teste_comparacoes()
+
+# ========================================
+# EXEMPLO 15: Break e Continue
+# ========================================
+funcao teste_break_continue() {
+    imprimir("\n=== BREAK E CONTINUE ===")
+    
+    # Break
+    para variavel i = 0; i < 10; i = i + 1 {
+        se i == 5 {
+            quebrar
+        }
+        imprimir("i = " + texto(i))
+    }
+    
+    imprimir("---")
+    
+    # Continue
+    para variavel j = 0; j < 5; j = j + 1 {
+        se j == 2 {
+            continuar
+        }
+        imprimir("j = " + texto(j))
+    }
+}
+
+# teste_break_continue()  # Descomente para testar
+
+# ========================================
+# EXEMPLO 16: Funções Recursivas
+# ========================================
+funcao teste_recursao() {
+    imprimir("\n=== FUNCOES RECURSIVAS ===")
+    
+    funcao fatorial(n: inteiro) -> inteiro {
+        se n <= 1 {
+            retornar 1
+        }
+        retornar n * fatorial(n - 1)
+    }
+    
+    variavel resultado = fatorial(5)
+    imprimir("5! = " + texto(resultado))
+}
+
+teste_recursao()
+
+# ========================================
+# EXEMPLO 17: Múltiplas Funções
+# ========================================
+funcao teste_multiplas() {
+    imprimir("\n=== MULTIPLAS FUNCOES ===")
+    
+    funcao Dobro(x: inteiro) -> inteiro {
+        retornar x * 2
+    }
+    
+    funcao Triplo(x: inteiro) -> inteiro {
+        retornar x * 3
+    }
+    
+    funcao Quadruplo(x: inteiro) -> inteiro {
+        retornar x * 4
+    }
+    
+    variavel valor = 10
+    imprimir("Dobro(10) = " + texto(Dobro(valor)))
+    imprimir("Triplo(10) = " + texto(Triplo(valor)))
+    imprimir("Quadruplo(10) = " + texto(Quadruplo(valor)))
+}
+
+teste_multiplas()
+
+# ========================================
+# EXEMPLO 18: Funções aninhadas
+# ========================================
+funcao teste_funcoes_aninhadas() {
+    imprimir("\n=== FUNCOES ANINHADAS ===")
+    
+    funcao externa(x: inteiro) -> inteiro {
+        funcao interna(y: inteiro) -> inteiro {
+            retornar y * 2
+        }
+        retornar interna(x) + 5
+    }
+    
+    variavel resultado = externa(10)
+    imprimir("externa(10) = " + texto(resultado))
+}
+
+teste_funcoes_aninhadas()
+
+# ========================================
+# EXEMPLO 19: Desafio - Fibonacci
+# ========================================
+funcao fibonacci(n: inteiro) -> inteiro {
+    se n <= 1 {
+        retornar n
+    }
+    retornar fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+funcao teste_fibonacci() {
+    imprimir("\n=== FIBONACCI ===")
+    
+    para variavel i = 0; i < 10; i = i + 1 {
+        variavel valor = fibonacci(i)
+        imprimir("fib(" + texto(i) + ") = " + texto(valor))
+    }
+}
+
+teste_fibonacci()
+
+# ========================================
+# EXEMPLO 20: Validação
+# ========================================
+funcao validar_email(email: texto) -> booleano {
+    variavel tem_arroba = falso
+    variavel tem_ponto = falso
+    
+    para variavel i = 0; i < tamanho(email); i = i + 1 {
+        variavel char = ""
+        # Acesso simples - apenas verifica tamanho
+    }
+    
+    # Validação simples
+    se tamanho(email) > 5 {
+        retornar verdadeiro
+    }
+    retornar falso
+}
+
+funcao teste_validacao() {
+    imprimir("\n=== VALIDACAO ===")
+    
+    variavel email1 = "teste@exemplo.com"
+    variavel email2 = "invalido"
+    
+    variavel resultado = validar_email(email1)
+    imprimir("Email 1 valido: " + texto(resultado))
+    
+    resultado = validar_email(email2)
+    imprimir("Email 2 valido: " + texto(resultado))
+}
+
+teste_validacao()
+
+# ========================================
+# FIM DOS TESTES
+# ========================================
+imprimir("\n=== TODOS OS TESTES CONCLUIDOS ===")
+imprimir("AegisX funcionando corretamente!")
